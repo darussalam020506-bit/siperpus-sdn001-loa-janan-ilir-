@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>SiPerpus SDN 001 Loa Janan Ilir</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <div id="login" hidden></div>
+    <div id="app" hidden></div>
+    <div id="toasts" aria-live="polite"></div>
+    <div id="modal-root"></div>
+
+    <!-- Pustaka pihak ketiga (disimpan lokal agar bisa jalan tanpa internet) -->
+    <script src="assets/js/vendor/JsBarcode.all.min.js"></script>
+    <script src="assets/js/vendor/html5-qrcode.min.js"></script>
+
+    <!-- Data awal untuk mode lokal -->
+    <script src="assets/data/seed.js"></script>
+
+    <!-- Kode aplikasi (urutan file penting) -->
+    <script src="assets/js/app/01-util.js"></script>
+    <script src="assets/js/app/02-state.js"></script>
+    <script src="assets/js/app/03-model-risiko.js"></script>
+    <script src="assets/js/app/04-ui-dasar.js"></script>
+    <script src="assets/js/app/05-dasbor.js"></script>
+    <script src="assets/js/app/06-sirkulasi.js"></script>
+    <script src="assets/js/app/07-koleksi-anggota.js"></script>
+    <script src="assets/js/app/08-laporan-admin.js"></script>
+    <script src="assets/js/app/09-portal-anggota.js"></script>
+    <script src="assets/js/app/10-whatsapp-kamera.js"></script>
+    <script src="assets/js/app/11-event-mulai.js"></script>
+  </body>
+</html>
