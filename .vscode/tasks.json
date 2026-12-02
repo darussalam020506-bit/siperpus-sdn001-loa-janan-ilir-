@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "SiPerpus: Impor database",
+      "type": "process",
+      "command": "C:\\xampp\\mysql\\bin\\mysql.exe",
+      "linux": { "command": "mysql" },
+      "osx": { "command": "mysql" },
+      "args": ["-u", "root", "-e", "source database.sql"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "SiPerpus: Jalankan server",
+      "type": "process",
+      "command": "C:\\xampp\\php\\php.exe",
+      "linux": { "command": "php" },
+      "osx": { "command": "php" },
+      "args": ["-S", "localhost:8000"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "php-server",
+        "pattern": { "regexp": "^__tidak_dipakai__$" },
+        "background": {
+          "beginsPattern": "PHP .*Development Server",
+          "endsPattern": "Development Server \\(.*\\) started"
+        }
+      },
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    }
+  ]
+}

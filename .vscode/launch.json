@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "SiPerpus (Chrome)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:8000/",
+      "preLaunchTask": "SiPerpus: Jalankan server",
+      "webRoot": "${workspaceFolder}"
+    },
+    {
+      "name": "SiPerpus (Edge)",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:8000/",
+      "preLaunchTask": "SiPerpus: Jalankan server",
+      "webRoot": "${workspaceFolder}"
+    }
+  ]
+}

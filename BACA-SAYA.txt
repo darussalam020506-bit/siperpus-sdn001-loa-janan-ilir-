@@ -1,0 +1,77 @@
+SiPerpus SDN 001 Loa Janan Ilir — Panduan Pemasangan (XAMPP)
+=============================================================
+
+Struktur kode sumber
+  siperpus/
+  ├─ index.html                    halaman utama (memuat CSS & JS di bawah)
+  ├─ api.php                       API JSON: login, muat data, simpan perubahan, pengguna, reset
+  ├─ lib.php                       koneksi PDO MySQL + fungsi menjalankan database.sql
+  ├─ config.php                    pengaturan koneksi database
+  ├─ setup.php                     pemasang database (dibuka sekali)
+  ├─ database.sql                  struktur 8 tabel + data awal sekolah
+  └─ assets/
+     ├─ css/style.css              tampilan (tema terang & gelap, responsif)
+     ├─ data/seed.js               data awal untuk mode lokal (tanpa server)
+     ├─ js/vendor/                 JsBarcode (Code 128) & html5-qrcode (pemindai kamera/foto)
+     └─ js/app/                    kode aplikasi, dimuat berurutan:
+        01-util.js                 fungsi bantu (tanggal, format, hash)
+        02-state.js                data, penyimpanan lokal, sinkron server, mesin reservasi
+        03-model-risiko.js         Naive Bayes + C4.5 (soft voting) & cross validation
+        04-ui-dasar.js             modal, toast, barcode, routing, login, kerangka halaman
+        05-dasbor.js               dasbor
+        06-sirkulasi.js            peminjaman, pengembalian, reservasi
+        07-koleksi-anggota.js      data buku/eksemplar, anggota, cetak barcode
+        08-laporan-admin.js        laporan, pengguna, aturan & konfirmasi, impor CSV
+        09-portal-anggota.js       katalog, pinjaman saya, reservasi saya, kartu
+        10-whatsapp-kamera.js      pengingat WhatsApp, pemindai kamera/foto
+        11-event-mulai.js          penanganan klik/input & proses mulai
+
+Dua mode kerja (dipilih otomatis)
+  - Mode server : dibuka lewat http://.../siperpus/ dan api.php + MySQL siap.
+                  Data di MySQL, dipakai bersama semua komputer. Pojok atas: "Terhubung ke server".
+  - Mode lokal  : index.html dibuka langsung (klik dua kali) tanpa server.
+                  Data awal dari assets/data/seed.js, perubahan tersimpan di browser itu saja.
+
+Tabel database: users, anggota, kategori, buku, eksemplar, peminjaman, reservasi, pengaturan
+  - peminjaman.eksemplar_aktif + UNIQUE: satu eksemplar tidak bisa punya dua pinjaman aktif
+  - foreign key mencegah transaksi tanpa buku/anggota
+  - sandi disimpan dengan password_hash (bcrypt)
+
+Data awal di database.sql:
+  19 judul / 564 eksemplar (Belanja Modal BOSNAS Buku 2025)
+  402 anggota (381 siswa + 21 guru & tenaga kependidikan)
+  399 transaksi peminjaman Januari–September 2026
+
+1. Pasang XAMPP (PHP 7.4 atau lebih baru) di komputer perpustakaan.
+2. Salin folder "siperpus" ke  C:\xampp\htdocs\
+3. Buka XAMPP Control Panel, tekan Start pada Apache dan MySQL.
+4. Buka browser:  http://localhost/siperpus/setup.php
+   Halaman akan menampilkan "Database siperpus_sdn001 berhasil dipasang".
+   (Cara lain: buka phpMyAdmin > Import > pilih database.sql.)
+5. Klik "Buka aplikasi" atau buka  http://localhost/siperpus/
+   Di pojok atas aplikasi akan tertulis "Terhubung ke server".
+
+Akun awal (segera ganti sandi admin di menu Pengguna):
+  Admin    : admin / admin123
+  Petugas  : petugas / petugas123  (Petugas Perpustakaan)
+  Anggota  : kode anggota (AG-000001 dst.) atau NISN, sandi siswa123
+
+Memakai dari komputer lain di jaringan sekolah
+  - Cari alamat IP komputer perpustakaan (Command Prompt > ipconfig), misal 192.168.1.10
+  - Dari komputer/HP lain buka  http://192.168.1.10/siperpus/
+  - Semua komputer memakai data yang sama dan saling diperbarui otomatis (±15 detik).
+  - Kamera live hanya diizinkan browser di komputer server (localhost) atau lewat https.
+    Di perangkat lain gunakan pemindai barcode USB, ketik kode, atau tombol "Pindai dari foto".
+
+Mode tanggal
+  Database awal memakai MODE DEMO (tanggal tetap 28/09/2026, sesuai status data sekolah).
+  Untuk dipakai sungguhan: login admin > Aturan & Data > "Mode operasional (tanggal hari ini)".
+
+Jika MySQL memakai kata sandi
+  Ubah DB_USER / DB_PASS di config.php.
+
+Cadangan data
+  phpMyAdmin > pilih database siperpus_sdn001 > Export.
+
+Mengulang dari data awal sekolah
+  Buka http://localhost/siperpus/setup.php?ulang=1  (semua transaksi baru akan terhapus).
